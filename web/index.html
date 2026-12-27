@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="WarRoom, for the Aarohan team">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E0E15" media="(prefers-color-scheme: dark)">
+  <!-- iPhone: opens like an app from the Home Screen. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="WarRoom">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/apple.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <title>WarRoom</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #F7F6F2; overscroll-behavior: none; }
+    #wait { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #wait img { width: 96px; height: 96px; border-radius: 22px; }
+    @font-face { font-family: Outfit; font-weight: 400; src: url(assets/assets/fonts/Outfit_400Regular.ttf); font-display: swap; }
+    @font-face { font-family: Outfit; font-weight: 600; src: url(assets/assets/fonts/Outfit_600SemiBold.ttf); font-display: swap; }
+    #add { --bg: #F7F6F3; --ink: #12121C; --mut: #6A6873; --btn: #12121C; --text: #FFFFFF; --card: #FFFFFF; position: fixed; inset: 0; z-index: 99999; display: flex; align-items: flex-end; justify-content: center; background: #12122073; font-family: Outfit, sans-serif; }
+    #add > div { box-sizing: border-box; width: 100%; max-width: 560px; max-height: 92%; overflow: auto; padding: 24px 20px calc(16px + env(safe-area-inset-bottom)); border-radius: 36px 36px 0 0; background: var(--bg); color: var(--ink); }
+    #add img { width: 64px; height: 64px; border-radius: 16px; }
+    #add h2 { margin: 14px 0 6px; font-size: 27px; line-height: 1.1; font-weight: 600; letter-spacing: -.5px; }
+    #add p { margin: 8px 0 18px; font-size: 18px; line-height: 1.35; color: var(--mut); }
+    #add ol { margin: 16px 0; padding: 0; list-style: none; counter-reset: n; border-radius: 24px; background: var(--card); }
+    #add li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; font-size: 18px; line-height: 1.35; counter-increment: n; }
+    #add li::before { content: counter(n); flex: none; width: 32px; height: 32px; border-radius: 50%; background: #D4C8FF; color: #12121C; font-weight: 600; line-height: 32px; text-align: center; }
+    #add b { font-weight: 600; }
+    #add svg { width: 22px; height: 22px; vertical-align: -4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #add button { display: block; width: 100%; min-height: 58px; border: 0; border-radius: 29px; font: 600 18px Outfit, sans-serif; background: var(--btn); color: var(--text); }
+    #add button.no { margin-top: 6px; min-height: 48px; background: none; color: var(--mut); }
+    #add.dark { --bg: #0E0E15; --ink: #F6F5FA; --mut: #A9A7B6; --btn: #FFFFFF; --text: #12121C; --card: #22222E; }
+    @media (prefers-color-scheme: dark) { html, body { background: #0E0E15; } }
+  </style>
+</head>
+<body>
+  <div id="wait"><img src="icons/icon-192.png" alt="WarRoom is opening"></div>
+  <script src="start.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

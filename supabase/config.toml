@@ -1,0 +1,12 @@
+project_id = "warroom"
+
+[auth]
+enable_signup = false
+minimum_password_length = 8
+additional_redirect_urls = []
+
+# Both check the caller themselves as well.
+[functions.manage-users]
+verify_jwt = true
+[functions.write-document]
+verify_jwt = true
