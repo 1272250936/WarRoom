@@ -53,3 +53,22 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => navigato
     show(steps(['Tap the menu <b>⋮</b> of the browser', 'Tap <b>Add to Home screen</b> or <b>Install</b>']) + '<p>Added it already? Open WarRoom from its icon.</p>');
   }, 5000);
 })();
+
+// Android: closing the keyboard can leave the app at half height (a Flutter web bug).
+// When the keyboard goes away, leave the text field and ask Flutter to measure the screen again.
+(() => {
+  const v = window.visualViewport;
+  if (!v || !/Android/.test(navigator.userAgent)) return;
+  let full = v.height, width = v.width, open = false;
+  v.addEventListener('resize', () => {
+    // The phone was turned: start measuring afresh.
+    if (Math.abs(v.width - width) > 1) { width = v.width; full = v.height; open = false; return; }
+    full = Math.max(full, v.height);
+    if (full - v.height > 150) open = true;
+    else if (open) {
+      open = false;
+      document.activeElement?.blur();
+      setTimeout(() => v.dispatchEvent(new Event('resize')), 300);
+    }
+  });
+})();
